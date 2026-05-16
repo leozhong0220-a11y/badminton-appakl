@@ -18,25 +18,15 @@
 body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;margin:0 auto;min-height:100vh;overflow-x:hidden;}
 
 /* TOPBAR */
-.topbar{background:linear-gradient(135deg,#1677ff,#0040c1);padding:14px 14px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;}
-.city-btn{font-size:15px;font-weight:700;color:white;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:2px;white-space:nowrap;}
-.search-bar{flex:1;background:rgba(255,255,255,0.18);border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.75);font-size:13px;cursor:text;}
-.topbar-icons{display:flex;gap:12px;font-size:20px;}
+.topbar{background:linear-gradient(135deg,#1677ff,#0040c1);padding:16px 16px 20px;position:sticky;top:0;z-index:50;}
+.topbar-title{font-size:20px;font-weight:900;color:white;margin-bottom:3px;}
+.topbar-sub{font-size:13px;color:rgba(255,255,255,0.8);}
 
-/* CATEGORIES */
-.categories{background:var(--white);padding:16px 8px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 4px;margin-bottom:8px;}
-.cat-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
-.cat-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform 0.15s;}
-.cat-icon:active{transform:scale(0.92);}
-.cat-label{font-size:12px;color:var(--text2);}
-.cat-item.active .cat-label{color:var(--blue);font-weight:600;}
-
-/* BANNER */
-.banner{background:linear-gradient(135deg,#0040c1,#1677ff,#40a9ff);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;position:relative;overflow:hidden;}
-.banner::before{content:'🏸';position:absolute;right:60px;top:-10px;font-size:80px;opacity:0.12;transform:rotate(25deg);}
-.banner-title{font-size:22px;font-weight:900;color:white;}
-.banner-sub{font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px;}
-.banner-tag{background:var(--orange);color:white;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;}
+/* DATE FILTER */
+.date-filter{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 8px;background:var(--white);margin-bottom:8px;scrollbar-width:none;}
+.date-filter::-webkit-scrollbar{display:none;}
+.date-chip{flex-shrink:0;padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);font-size:13px;background:white;cursor:pointer;transition:all 0.15s;color:var(--text2);}
+.date-chip.active{background:var(--blue);color:white;border-color:var(--blue);font-weight:600;}
 
 /* SECTION */
 .section{background:var(--white);margin-bottom:8px;}
@@ -147,40 +137,21 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
 <body>
 
 <div class="topbar">
-  <button class="city-btn">奥克兰 ▾</button>
-  <div class="search-bar">🔍 搜索场馆名称、地址</div>
-  <div class="topbar-icons">⊞ 💬</div>
+  <div class="topbar-title">🏸 奥克兰华人羽球</div>
+  <div class="topbar-sub">实时球局 · 在线报名 · 24小时免费取消</div>
 </div>
 
 <!-- HOME TAB -->
 <div id="tab-home">
-  <div class="categories">
-    <div class="cat-item active"><div class="cat-icon" style="background:#e6f4ff">🏸</div><div class="cat-label">羽毛球馆</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#f0e6ff">👥</div><div class="cat-label">找球友</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#fff0e6">🎟️</div><div class="cat-label">特惠场馆</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#e6fff0">🏆</div><div class="cat-label">找俱乐部</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#fff8e6">🎓</div><div class="cat-label">找教练</div></div>
-  </div>
-
-  <div class="banner">
-    <div><div class="banner-title">奥克兰华人羽球</div><div class="banner-sub">实时球局 · 在线报名 · 24h免费取消</div></div>
-    <div class="banner-tag">🔥 热门</div>
-  </div>
+  <div class="date-filter" id="date-filter"></div>
 
   <div class="section">
     <div class="section-head">
-      <div class="section-title">今日球局 <span id="act-count" style="font-size:14px;color:var(--text3);font-weight:400"></span></div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-title" id="section-label">今日球局 <span id="act-count" style="font-size:14px;color:var(--text3);font-weight:400"></span></div>
     </div>
     <div id="activity-list">
       <div class="loading"><div class="loading-spinner"></div>加载中...</div>
     </div>
-  </div>
-
-  <div class="quick-links">
-    <div class="quick-link"><div class="quick-link-icon">📓</div><div><div class="quick-link-title">球友笔记</div><div class="quick-link-sub">经验分享</div></div></div>
-    <div class="quick-link"><div class="quick-link-icon">🎽</div><div><div class="quick-link-title">教练笔记</div><div class="quick-link-sub">培训教学</div></div></div>
-    <div class="quick-link"><div class="quick-link-icon">🛒</div><div><div class="quick-link-title">好馆尝鲜</div><div class="quick-link-sub">订座立减</div></div></div>
   </div>
 </div>
 
@@ -256,6 +227,282 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
 const SUPABASE_URL = 'https://afqxkqxwfwwqbbttdxub.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFmcXhrcXh3Znd3cWJidHRkeHViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3MjI4ODUsImV4cCI6MjA5NDI5ODg4NX0.kMPzT4unUgUN4Gb5x_XKyKZLrD6-4ZGvX-vSdJ06JmI';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const COLORS = ['#1677ff','#0040c1','#722ed1','#eb2f96','#13c2c2','#fa8c16','#52c41a','#ff4d4f'];
+function cl(i){ return COLORS[i % COLORS.length]; }
+function ini(n){ return n ? n.slice(-1) : '友'; }
+
+let activities = [];
+let bookingsMap = {};
+let myBookings = JSON.parse(localStorage.getItem('myBookings') || '{}');
+let pendingBookActivityId = null;
+let selectedDate = null; // null = 今天
+
+// 生成未来7天的日期
+function getWeekDates() {
+  const dates = [];
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const days = ['日','一','二','三','四','五','六'];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const dd = String(d.getDate()).padStart(2,'0');
+    dates.push({
+      value: `${yyyy}-${mm}-${dd}`,
+      label: i === 0 ? '今天' : i === 1 ? '明天' : `${d.getMonth()+1}/${d.getDate()} 周${days[d.getDay()]}`
+    });
+  }
+  return dates;
+}
+
+function renderDateFilter() {
+  const dates = getWeekDates();
+  if (!selectedDate) selectedDate = dates[0].value;
+  document.getElementById('date-filter').innerHTML = dates.map(d =>
+    `<div class="date-chip ${d.value === selectedDate ? 'active' : ''}" onclick="selectDate('${d.value}','${d.label}')">${d.label}</div>`
+  ).join('');
+}
+
+function selectDate(dateVal, label) {
+  selectedDate = dateVal;
+  renderDateFilter();
+  renderList();
+  document.getElementById('section-label').innerHTML = `${label}球局 <span id="act-count" style="font-size:14px;color:var(--text3);font-weight:400"></span>`;
+}
+
+async function loadData() {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const weekLater = new Date(today);
+  weekLater.setDate(today.getDate() + 7);
+  const fmt = d => d.toISOString().split('T')[0];
+
+  const { data: acts } = await sb.from('activities').select('*')
+    .gte('activity_date', fmt(today))
+    .lte('activity_date', fmt(weekLater))
+    .order('activity_date').order('start_time');
+
+  if (!acts) {
+    document.getElementById('activity-list').innerHTML = '<div class="empty-state"><div class="empty-icon">😢</div><div>加载失败，请刷新重试</div></div>';
+    return;
+  }
+  activities = acts;
+
+  const { data: books } = await sb.from('bookings').select('*');
+  bookingsMap = {};
+  (books || []).forEach(b => {
+    if (!bookingsMap[b.activity_id]) bookingsMap[b.activity_id] = [];
+    bookingsMap[b.activity_id].push(b);
+  });
+
+  renderDateFilter();
+  renderList();
+}
+
+function formatTime(t) { return t ? t.slice(0,5) : ''; }
+
+function renderList() {
+  const el = document.getElementById('activity-list');
+  const filtered = activities.filter(a => a.activity_date === selectedDate);
+  const countEl = document.getElementById('act-count');
+  if (countEl) countEl.textContent = '(' + filtered.length + ')';
+
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🏸</div><div style="font-size:15px;font-weight:500;margin-bottom:6px">这天暂无球局</div><div style="font-size:13px">点下方 ＋ 发布一个吧！</div></div>';
+    return;
+  }
+  el.innerHTML = filtered.map((a, idx) => {
+    const books = bookingsMap[a.id] || [];
+    const reg = books.length;
+    const full = reg >= a.capacity;
+    const pct = Math.min(Math.round(reg / a.capacity * 100), 100);
+    const mine = !!myBookings[a.id];
+    const bc = full ? '#ff4d4f' : pct >= 80 ? '#ff7a00' : '#1677ff';
+    const tag = full ? '<span class="tag tag-full">已满员</span>' : pct >= 80 ? '<span class="tag tag-soon">快满了</span>' : '<span class="tag tag-open">报名中</span>';
+    const btn = mine ? `<button class="join-btn joined" onclick="event.stopPropagation();cancelBook('${a.id}')">已报名</button>` :
+      full ? `<button class="full-btn">已满员</button>` :
+      `<button class="join-btn" onclick="event.stopPropagation();startBook('${a.id}')">报名</button>`;
+    const avs = books.slice(0, 4).map((b, i) => `<div class="avatar" style="background:${cl(i)}">${ini(b.user_name)}</div>`).join('');
+    return `<div class="activity-item" onclick="openDetail('${a.id}')">
+      <div class="act-top">
+        <div><div class="act-time">${formatTime(a.start_time)}${a.end_time ? '-' + formatTime(a.end_time) : ''} ${a.venue}</div>
+        <div class="act-venue">${tag} · ${a.level}</div></div>
+      </div>
+      <div class="act-desc">${a.description || a.title}</div>
+      <div class="act-bottom">
+        <div class="act-avatars">${avs}<div class="act-count">${reg}人已报名</div></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="${a.price > 0 ? 'act-price' : 'act-price-free'}">${a.price > 0 ? 'NZ$' + a.price : '免费'}</div>${btn}
+        </div>
+      </div>
+      <div class="capacity-bar"><div class="capacity-fill" style="width:${pct}%;background:${bc}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function openDetail(id) {
+  const a = activities.find(x => x.id === id);
+  const books = bookingsMap[id] || [];
+  const reg = books.length;
+  const full = reg >= a.capacity;
+  const pct = Math.min(Math.round(reg / a.capacity * 100), 100);
+  const mine = !!myBookings[id];
+  const bc = full ? '#ff4d4f' : pct >= 80 ? '#ff7a00' : '#1677ff';
+  const chips = books.map((b, i) => `<div class="att-chip"><div class="av" style="background:${cl(i)}">${ini(b.user_name)}</div>${b.user_name}</div>`).join('');
+  const meChip = mine ? `<div class="att-chip" style="background:#e6f4ff;color:var(--blue)"><div class="av" style="background:var(--blue)">我</div>已报名</div>` : '';
+  const dateLabel = getWeekDates().find(d => d.value === a.activity_date)?.label || a.activity_date;
+  const btn = mine ?
+    `<button class="btn-submit btn-cancel-red" onclick="cancelBook('${id}');closeModal('detail-modal')">取消报名（退款）</button>` :
+    full ? `<button class="btn-submit" style="background:#ccc;cursor:not-allowed" disabled>人数已满</button>` :
+    `<button class="btn-submit" onclick="startBook('${id}');closeModal('detail-modal')">立即报名 · ${a.price > 0 ? 'NZ$' + a.price : '免费'}</button>`;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="modal-title">${a.title}</div>
+    <div class="modal-subtitle">组织者：${a.org_name}</div>
+    <div class="detail-row"><span class="detail-icon">📅</span><div class="detail-text"><div class="detail-label">日期</div>${dateLabel}</div></div>
+    <div class="detail-row"><span class="detail-icon">⏰</span><div class="detail-text"><div class="detail-label">时间</div>${formatTime(a.start_time)}${a.end_time ? ' - ' + formatTime(a.end_time) : ''}</div></div>
+    <div class="detail-row"><span class="detail-icon">📍</span><div class="detail-text"><div class="detail-label">场馆</div>${a.venue}</div></div>
+    <div class="detail-row"><span class="detail-icon">🏸</span><div class="detail-text"><div class="detail-label">水平</div>${a.level}</div></div>
+    <div class="detail-row"><span class="detail-icon">💰</span><div class="detail-text"><div class="detail-label">费用</div>${a.price > 0 ? 'NZ$' + a.price + '/人' : '免费'}</div></div>
+    ${a.description ? `<div class="detail-row"><span class="detail-icon">📋</span><div class="detail-text"><div class="detail-label">说明</div>${a.description}</div></div>` : ''}
+    <div style="margin-top:4px">
+      <div style="font-size:13px;color:var(--text3)">已报名 ${reg}/${a.capacity} 人</div>
+      <div class="capacity-bar" style="margin:8px 0 12px"><div class="capacity-fill" style="width:${pct}%;background:${bc}"></div></div>
+      <div class="avatars-row">${meChip}${chips}</div>
+    </div>
+    <div class="policy-box">⏰ <strong>取消政策：</strong>活动开始前24小时可免费取消，全额退款；24小时内取消不退款。</div>
+    ${btn}`;
+  document.getElementById('detail-modal').classList.add('show');
+}
+
+function startBook(id) {
+  pendingBookActivityId = id;
+  document.getElementById('book-name').value = localStorage.getItem('userName') || '';
+  document.getElementById('book-phone').value = '';
+  document.getElementById('name-modal').classList.add('show');
+}
+
+async function confirmBook() {
+  const name = document.getElementById('book-name').value.trim();
+  const phone = document.getElementById('book-phone').value.trim();
+  if (!name) { showToast('❌ 请输入你的名字'); return; }
+  const btn = document.getElementById('book-btn');
+  btn.disabled = true; btn.textContent = '报名中...';
+  const id = pendingBookActivityId;
+  const a = activities.find(x => x.id === id);
+  const books = bookingsMap[id] || [];
+  if (books.length >= a.capacity) { showToast('已满员'); btn.disabled = false; btn.textContent = '确认报名'; return; }
+  const { data, error } = await sb.from('bookings').insert({ activity_id: id, user_name: name, user_phone: phone || null }).select().single();
+  if (error) { showToast('❌ 报名失败：' + error.message); btn.disabled = false; btn.textContent = '确认报名'; return; }
+  localStorage.setItem('userName', name);
+  myBookings[id] = data.id;
+  localStorage.setItem('myBookings', JSON.stringify(myBookings));
+  if (!bookingsMap[id]) bookingsMap[id] = [];
+  bookingsMap[id].push(data);
+  closeModal('name-modal');
+  showToast('✅ 报名成功！' + (a.price > 0 ? '费用 NZ$' + a.price : '免费活动'));
+  renderList();
+  btn.disabled = false; btn.textContent = '确认报名';
+}
+
+async function cancelBook(id) {
+  const bookingId = myBookings[id];
+  if (!bookingId) return;
+  const { error } = await sb.from('bookings').delete().eq('id', bookingId);
+  if (error) { showToast('❌ 取消失败'); return; }
+  bookingsMap[id] = (bookingsMap[id] || []).filter(b => b.id !== bookingId);
+  delete myBookings[id];
+  localStorage.setItem('myBookings', JSON.stringify(myBookings));
+  showToast('已取消报名');
+  renderList();
+  renderMyBookings();
+}
+
+async function submitPublish() {
+  const org = document.getElementById('pub-org').value.trim();
+  const title = document.getElementById('pub-title').value.trim();
+  const venue = document.getElementById('pub-venue').value.trim();
+  const date = document.getElementById('pub-date').value;
+  const start = document.getElementById('pub-start').value;
+  const end = document.getElementById('pub-end').value;
+  const cap = parseInt(document.getElementById('pub-cap').value);
+  const price = parseFloat(document.getElementById('pub-price').value) || 0;
+  const level = document.getElementById('pub-level').value;
+  const desc = document.getElementById('pub-notes').value.trim();
+
+  // 验证日期在未来7天内
+  const today = new Date(); today.setHours(0,0,0,0);
+  const weekLater = new Date(today); weekLater.setDate(today.getDate() + 7);
+  const selDate = new Date(date + 'T00:00:00');
+  if (selDate < today || selDate > weekLater) { showToast('❌ 只能发布未来7天内的球局'); return; }
+  if (!org || !title || !venue || !date || !start || !cap) { showToast('❌ 请填写完整信息'); return; }
+
+  const btn = document.getElementById('pub-btn');
+  btn.disabled = true; btn.textContent = '发布中...';
+  const { data, error } = await sb.from('activities').insert({ org_name: org, title, venue, activity_date: date, start_time: start, end_time: end || null, capacity: cap, price, level, description: desc || null }).select().single();
+  if (error) { showToast('❌ 发布失败：' + error.message); btn.disabled = false; btn.textContent = '立即发布'; return; }
+
+  activities.push(data);
+  activities.sort((a,b) => a.activity_date.localeCompare(b.activity_date) || a.start_time.localeCompare(b.start_time));
+  bookingsMap[data.id] = [];
+  closeModal('publish-modal');
+  showToast('✅ 球局发布成功！');
+
+  // 自动跳到发布的日期
+  selectDate(date, getWeekDates().find(d => d.value === date)?.label || date);
+  btn.disabled = false; btn.textContent = '立即发布';
+  ['pub-org','pub-title','pub-venue','pub-date','pub-start','pub-end','pub-cap','pub-price','pub-notes'].forEach(id => { document.getElementById(id).value = ''; });
+}
+
+function renderMyBookings() {
+  const el = document.getElementById('my-bookings-list');
+  const ids = Object.keys(myBookings);
+  if (!ids.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><div>暂无报名记录</div></div>'; return; }
+  el.innerHTML = ids.map(id => {
+    const a = activities.find(x => x.id === id);
+    if (!a) return '';
+    const dateLabel = getWeekDates().find(d => d.value === a.activity_date)?.label || a.activity_date;
+    return `<div class="booking-card">
+      <div class="booking-title">${a.title}</div>
+      <div class="booking-meta">📅 ${dateLabel} ${formatTime(a.start_time)}${a.end_time ? '-' + formatTime(a.end_time) : ''}</div>
+      <div class="booking-meta">📍 ${a.venue}</div>
+      <div class="booking-paid">${a.price > 0 ? '费用 NZ$' + a.price : '免费活动'}</div>
+      <button class="btn-submit btn-cancel-red" style="margin-top:10px;padding:10px" onclick="cancelBook('${id}')">取消报名</button>
+    </div>`;
+  }).join('');
+}
+
+function switchTab(tab, el) {
+  document.getElementById('tab-home').style.display = tab === 'home' ? 'block' : 'none';
+  document.getElementById('tab-orders').style.display = tab === 'orders' ? 'block' : 'none';
+  document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  if (tab === 'orders') renderMyBookings();
+}
+
+// 发布时限制日期选择在未来7天
+function initPubDate() {
+  const input = document.getElementById('pub-date');
+  const today = new Date();
+  const weekLater = new Date(today); weekLater.setDate(today.getDate() + 7);
+  const fmt = d => d.toISOString().split('T')[0];
+  input.min = fmt(today);
+  input.max = fmt(weekLater);
+  input.value = fmt(today);
+}
+
+function openPublish() { initPubDate(); document.getElementById('publish-modal').classList.add('show'); }
+function closeBg(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+loadData();
 
 const COLORS = ['#1677ff','#0040c1','#722ed1','#eb2f96','#13c2c2','#fa8c16','#52c41a','#ff4d4f'];
 function cl(i){ return COLORS[i % COLORS.length]; }
