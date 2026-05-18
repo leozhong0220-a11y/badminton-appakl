@@ -20,11 +20,11 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
 .city-btn{display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--text);white-space:nowrap;background:none;border:none;cursor:pointer;}
 .search-bar{flex:1;background:#f5f5f5;border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:6px;color:var(--text3);font-size:13px;}
 .topbar-icons{display:flex;gap:12px;font-size:20px;}
-.categories{background:var(--white);padding:16px 8px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 4px;margin-bottom:8px;}
+.categories{background:var(--white);padding:16px 8px 12px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px 4px;margin-bottom:8px;}
 .cat-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
-.cat-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform 0.15s;}
+.cat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform 0.15s;}
 .cat-icon:active{transform:scale(0.92);}
-.cat-label{font-size:12px;color:var(--text2);}
+.cat-label{font-size:11px;color:var(--text2);}
 .cat-item.active .cat-label{color:var(--green);font-weight:600;}
 .banner{margin:0 0 8px;background:linear-gradient(135deg,#1a7a1a,#2db52d);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
 .banner::before{content:'🏸';position:absolute;right:60px;top:-10px;font-size:80px;opacity:0.12;transform:rotate(25deg);}
@@ -111,6 +111,13 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
 .booking-meta{font-size:12px;color:var(--text2);margin-top:3px;}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.78);color:white;padding:10px 20px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:opacity 0.25s;white-space:nowrap;pointer-events:none;}
 .toast.show{opacity:1;}
+.pay-option{flex:1;text-align:center;padding:10px 6px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--text2);}
+.pay-option.active{border-color:var(--green);background:#e8f8e8;color:var(--green);}
+.pay-status-unpaid{color:#ff6b00;font-size:12px;font-weight:600;}
+.pay-status-paid{color:var(--green);font-size:12px;font-weight:600;}
+.mgr-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.mgr-row:last-child{border-bottom:none;}
+.mgr-toggle{padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;border:none;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -123,11 +130,12 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
 
 <div id="tab-home">
   <div class="categories">
-    <div class="cat-item active"><div class="cat-icon" style="background:#e8f8e8">🏸</div><div class="cat-label">羽毛球馆</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#e8f0ff">👥</div><div class="cat-label">找球友</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#fff0e8">🎟️</div><div class="cat-label">特惠场馆</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#fff8e0">🏆</div><div class="cat-label">找俱乐部</div></div>
-    <div class="cat-item"><div class="cat-icon" style="background:#f0f8ff">🎓</div><div class="cat-label">找教练</div></div>
+    <div class="cat-item active" onclick="showVenues('badminton')"><div class="cat-icon" style="background:#e8f8e8">🏸</div><div class="cat-label">羽毛球馆</div></div>
+    <div class="cat-item" onclick="showToast('功能开发中')"><div class="cat-icon" style="background:#e8f0ff">👥</div><div class="cat-label">找球友</div></div>
+    <div class="cat-item" onclick="showVenues('basketball')"><div class="cat-icon" style="background:#fff0e8">🏀</div><div class="cat-label">篮球场</div></div>
+    <div class="cat-item" onclick="showVenues('tennis')"><div class="cat-icon" style="background:#e8f4ff">🎾</div><div class="cat-label">网球场</div></div>
+    <div class="cat-item" onclick="showToast('功能开发中')"><div class="cat-icon" style="background:#fff8e0">🏆</div><div class="cat-label">找俱乐部</div></div>
+    <div class="cat-item" onclick="showToast('功能开发中')"><div class="cat-icon" style="background:#f0f8ff">🎓</div><div class="cat-label">找教练</div></div>
   </div>
   <div class="banner">
     <div><div class="banner-title">奥克兰华人羽球</div><div class="banner-sub">实时球局 · 在线报名 · 24h免费取消</div></div>
@@ -193,7 +201,19 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
       </div>
     </div>
     <div class="form-group"><label class="form-label">球局说明</label><textarea class="form-textarea" placeholder="用球、停车、注意事项..." id="pub-notes"></textarea></div>
-    <div class="policy-box">⏰ 平台规则：报名者可在开始 <strong>24小时前</strong> 免费取消全额退款，之后取消不退款。</div>
+    <div class="form-group">
+      <label class="form-label">取消退款政策</label>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+        <input type="range" id="pub-cancel-hours" min="0" max="30" value="24" style="flex:1;accent-color:var(--green)" oninput="updateCancelLabel()">
+        <div id="cancel-label" style="font-size:13px;font-weight:600;color:var(--green);white-space:nowrap;min-width:80px;text-align:right">24小时前</div>
+      </div>
+      <div id="cancel-desc" style="font-size:12px;color:var(--text3);margin-top:6px">活动开始前 24 小时内取消不退款</div>
+    </div>
+    <div class="form-group"><label class="form-label">收款微信号（选填）</label><input class="form-input" placeholder="例：wechat123" id="pub-wechat"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">银行账号（选填）</label><input class="form-input" placeholder="00-0000-0000000-00" id="pub-bank-acc"></div>
+      <div class="form-group"><label class="form-label">开户名</label><input class="form-input" placeholder="例：Zhang San" id="pub-bank-name"></div>
+    </div>
     <button class="btn-submit" id="pub-btn" onclick="submitPublish()">立即发布</button>
   </div>
 </div>
@@ -205,8 +225,42 @@ body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);max-width:390px;
     <div class="modal-subtitle">请输入你的姓名完成报名</div>
     <div class="form-group"><label class="form-label">你的名字</label><input class="form-input" placeholder="例：小王" id="book-name"></div>
     <div class="form-group"><label class="form-label">联系方式（选填）</label><input class="form-input" placeholder="微信号或手机号" id="book-phone"></div>
-    <div class="policy-box">⏰ 活动开始前24小时可免费取消，全额退款。24小时内取消不退款。</div>
+    <div class="form-group">
+      <label class="form-label">付款方式</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <div class="pay-option active" id="pay-wechat" onclick="selectPay('wechat')">💚 微信支付</div>
+        <div class="pay-option" id="pay-bank" onclick="selectPay('bank')">🏦 银行转账</div>
+        <div class="pay-option" id="pay-later" onclick="selectPay('later')">⏰ 先不支付</div>
+      </div>
+    </div>
+    <div id="pay-info-box" style="display:none;background:#f0fff0;border:1px solid #b7eb8f;border-radius:10px;padding:12px;font-size:13px;margin-bottom:12px"></div>
+    <div class="policy-box" id="book-policy-box">⏰ 活动开始前24小时可免费取消，全额退款。24小时内取消不退款。</div>
     <button class="btn-submit" id="book-btn" onclick="confirmBook()">确认报名</button>
+  </div>
+</div>
+
+<!-- 付款成功弹窗 -->
+<div class="modal-overlay" id="pay-modal" onclick="closeBg(event,'pay-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="pay-modal-title">付款信息</div>
+    <div class="modal-subtitle">请按以下方式完成付款，付款后截图给组织者确认</div>
+    <div id="pay-modal-content" style="background:#f0fff0;border:1px solid #b7eb8f;border-radius:12px;padding:16px;font-size:14px;line-height:2"></div>
+    <div style="background:#fffbe6;border:1px solid #ffe58f;border-radius:10px;padding:12px;font-size:12px;color:#7d5a00;margin-top:12px">
+      💡 付款后截图发给组织者，组织者确认后会更新你的付款状态
+    </div>
+    <button class="btn-submit" style="margin-top:12px" onclick="closeModal('pay-modal')">我知道了</button>
+  </div>
+</div>
+
+
+<!-- VENUE MODAL -->
+<div class="modal-overlay" id="venue-modal" onclick="closeBg(event,'venue-modal')">
+  <div class="modal" style="max-height:85vh">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="venue-modal-title">场馆信息</div>
+    <div class="modal-subtitle" id="venue-modal-sub">奥克兰</div>
+    <div id="venue-list"></div>
   </div>
 </div>
 
@@ -243,6 +297,76 @@ function renderDateFilter(){
 function selectDate(v,label){
   selectedDate=v;renderDateFilter();renderList();
   document.getElementById('section-label').innerHTML=`${label}球局 <span id="act-count" style="font-size:14px;color:var(--text3);font-weight:400">(${activities.filter(a=>a.activity_date===v).length})</span>`;
+}
+
+
+// ===== 场馆数据 =====
+const VENUES = {
+  badminton: {
+    title: '🏸 奥克兰羽毛球馆',
+    sub: '共 11 个场馆',
+    items: [
+      { name:'Auckland Badminton Association', addr:'99 Gillies Ave, Epsom', hours:'每天 6am–11:30pm', price:'需预约付费', rating:'4.5', tag:'中区首选', color:'#1aad19', maps:'https://maps.google.com/?cid=2421339037685104170' },
+      { name:'Badminton North Harbour Centre', addr:'47 Bond Crescent, Forrest Hill', hours:'每天 6am–11pm', price:'需预约付费', rating:'4.6', tag:'北区最高分', color:'#1890ff', maps:'https://maps.google.com/?cid=4764089698530992128' },
+      { name:'Waitakere Badminton Centre', addr:'149 Royal Rd, Massey', hours:'每天 6am–12am', price:'需预约付费', rating:'4.5', tag:'西区·12球场', color:'#722ed1', maps:'https://maps.google.com/?cid=6916120019443065453' },
+      { name:'Active Badminton Centre', addr:'20 Corinthian Dr, Albany', hours:'每天 6am–11pm', price:'需预约付费', rating:'4.2', tag:'北岸Albany', color:'#eb2f96', maps:'https://maps.google.com/?cid=2594875271009263976' },
+      { name:'Battledor Badminton Centre', addr:'12B John Glenn Ave, Rosedale', hours:'每天 6am–11pm', price:'需预约付费', rating:'4.5', tag:'北岸Rosedale', color:'#13c2c2', maps:'https://maps.google.com/?cid=4616838898282799237' },
+      { name:'College Rifles Badminton Club', addr:'33 Haast St, Remuera', hours:'俱乐部时间', price:'会员制·较便宜', rating:'4.4', tag:'Remuera', color:'#fa8c16', maps:'https://maps.google.com/?cid=5477166568879874845' },
+      { name:'Otahuhu Badminton Club', addr:'231 Princes St East, Otahuhu', hours:'每天 7am–11pm/12am', price:'会员$100/年', rating:'4.3', tag:'南区', color:'#52c41a', maps:'https://maps.google.com/?cid=6553891040754647579' },
+      { name:'Lloyd Elsmore Park Badminton', addr:'Bell Park, Pakuranga', hours:'每天 6am–11pm', price:'需预约付费', rating:'4.2', tag:'东区Pakuranga', color:'#ff4d4f', maps:'https://maps.google.com/?cid=7388267694289543560' },
+      { name:'All Stars Badminton Club', addr:'443 East Tamaki Rd, East Tamaki', hours:'周一至六 9am–10pm · 周日 9am–6pm', price:'需预约付费', rating:'3.9', tag:'东南区', color:'#1aad19', maps:'https://maps.google.com/?cid=8250718621041627245' },
+      { name:'Synergy Sports Centre', addr:'44 Portage Rd, New Lynn', hours:'每天 9am–10pm', price:'需预约付费', rating:'4.3', tag:'西区New Lynn', color:'#1890ff', maps:'https://maps.google.com/?cid=14319028994059427978' },
+      { name:'Hiwa Recreation Centre (UoA)', addr:'17 Symonds St, CBD', hours:'周一至五 6am–10pm · 周末 7am–7pm', price:'需会员/购票', rating:'4.4', tag:'市中心', color:'#722ed1', maps:'https://maps.google.com/?cid=13905302837259112027' },
+    ]
+  },
+  basketball: {
+    title: '🏀 奥克兰篮球场',
+    sub: '共 6 个场馆',
+    items: [
+      { name:'Potters Park Basketball Courts', addr:'173 Balmoral Rd, Mt Eden', hours:'24小时开放', price:'免费', rating:'4.5', tag:'最受欢迎', color:'#fa8c16', maps:'https://maps.google.com/?cid=9284959888049969582' },
+      { name:'Silo Park Basketball Courts', addr:'Jellicoe St, CBD', hours:'24小时开放', price:'免费', rating:'4.5', tag:'CBD海边', color:'#1890ff', maps:'https://maps.google.com/?cid=3235161883815571031' },
+      { name:'Victoria Park Basketball Court', addr:'Victoria St West, CBD', hours:'全天开放', price:'免费', rating:'5.0', tag:'全场', color:'#1aad19', maps:'https://maps.google.com/?cid=56060' },
+      { name:'Queens Wharf Basketball Court', addr:'Queens Wharf, CBD', hours:'24小时开放', price:'免费', rating:'4.3', tag:'海边半场', color:'#13c2c2', maps:'https://maps.google.com/?cid=3235161883815571031' },
+      { name:'Centennial Park', addr:'90A Marsden Ave, Mt Eden', hours:'24小时开放', price:'免费', rating:'3.9', tag:'Mt Eden', color:'#eb2f96', maps:'https://maps.google.com/?cid=13791498137537445558' },
+      { name:'Grafton Hall Basketball Court', addr:'10A Carlton Gore Rd, Grafton', hours:'全天开放', price:'免费', rating:'5.0', tag:'Grafton', color:'#722ed1', maps:'https://maps.google.com/maps?q=Grafton+Hall+Basketball' },
+    ]
+  },
+  tennis: {
+    title: '🎾 奥克兰网球场',
+    sub: '共 6 个场馆',
+    items: [
+      { name:'Tennis Nicholson / Mt Eden Tennis', addr:'22 Poronui St, Mt Eden', hours:'7am–10pm', price:'$5–7.50/半小时', rating:'4.7', tag:'评分最高', color:'#1aad19', maps:'https://maps.google.com/?cid=6449274013843372616' },
+      { name:'Parnell Lawn Tennis Club', addr:'Maunsell Rd, Parnell', hours:'9am–7pm', price:'会员制', rating:'4.4', tag:'8块场地', color:'#1890ff', maps:'https://maps.google.com/?cid=11301676673621960284' },
+      { name:'Pompallier Lawn Tennis Club', addr:'11 Green St, St Marys Bay', hours:'7am–10pm', price:'会员制', rating:'4.5', tag:'海景', color:'#722ed1', maps:'https://maps.google.com/?cid=13905302837259112027' },
+      { name:'Maungawhau Public Tennis Courts', addr:'19 View Rd, Mt Eden', hours:'24小时', price:'免费', rating:'4.1', tag:'免费公共', color:'#fa8c16', maps:'https://maps.google.com/?cid=13411527356253964271' },
+      { name:'Western Park Tennis Courts', addr:'Howe St, Freemans Bay', hours:'全天开放', price:'免费', rating:'4.8', tag:'免费公共', color:'#13c2c2', maps:'https://maps.google.com/maps?q=Western+Park+Tennis+Auckland' },
+      { name:'Manuka Doctor Arena', addr:'1 Tennis Lane, Parnell', hours:'比赛时间', price:'按活动购票', rating:'4.5', tag:'正规赛场', color:'#eb2f96', maps:'https://maps.google.com/?cid=1827300453340212861' },
+    ]
+  }
+};
+
+function showVenues(type) {
+  // 更新分类激活状态
+  document.querySelectorAll('.cat-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const d = VENUES[type];
+  document.getElementById('venue-modal-title').textContent = d.title;
+  document.getElementById('venue-modal-sub').textContent = d.sub;
+  document.getElementById('venue-list').innerHTML = d.items.map(v => `
+    <div style="border:1px solid #f0f0f0;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer" onclick="window.open('${v.maps}','_blank')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div style="font-size:15px;font-weight:600;flex:1">${v.name}</div>
+        <span style="background:${v.color}20;color:${v.color};padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap;margin-left:8px">${v.tag}</span>
+      </div>
+      <div style="font-size:13px;color:#666;margin-bottom:4px">📍 ${v.addr}</div>
+      <div style="font-size:13px;color:#666;margin-bottom:4px">🕐 ${v.hours}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <div style="font-size:13px;font-weight:600;color:${v.price==='免费'?'#1aad19':'#ff6b00'}">${v.price}</div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:13px;color:#666">⭐ ${v.rating} <span style="color:#1890ff;font-size:12px">地图 ›</span></div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('venue-modal').classList.add('show');
 }
 
 async function loadData(){
@@ -288,6 +412,26 @@ function openDetail(id){
   const bc=full?'#ff4d4f':pct>=80?'#ff7a00':'#1aad19';
   const chips=books.map((b,i)=>`<div class="att-chip"><div class="av" style="background:${cl(i)}">${ini(b.user_name)}</div>${b.user_name}</div>`).join('');
   const meChip=mine?`<div class="att-chip" style="background:#e8f8e8;color:var(--green)"><div class="av" style="background:var(--green)">我</div>已报名</div>`:'';
+  // 组织者管理面板
+  const myName=localStorage.getItem('userName')||'';
+  const isOrganizer=myName&&myName===a.org_name;
+  const mgrPanel=isOrganizer&&books.length>0?`
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:8px">👤 报名管理（组织者）</div>
+      ${books.map((b,i)=>{
+        const pm=b.payment_method||'unpaid';
+        const ps=b.payment_status||'unpaid';
+        const pmLabel=pm==='wechat'?'💚微信':pm==='bank'?'🏦银行':pm==='later'?'⏰待付':'未选择';
+        const isPaid=ps==='paid';
+        return`<div class="mgr-row">
+          <div>
+            <div style="font-size:14px;font-weight:600">${b.user_name}</div>
+            <div style="font-size:12px;color:var(--text3)">${pmLabel} · <span class="${isPaid?'pay-status-paid':'pay-status-unpaid'}">${isPaid?'✅ 已支付':'⏳ 未支付'}</span></div>
+          </div>
+          ${a.price>0?`<button class="mgr-toggle" style="background:${isPaid?'#fff0f0':'#e8f8e8'};color:${isPaid?'#dc2626':'#1aad19'}" onclick="togglePayStatus('${b.id}','${id}','${isPaid?'unpaid':'paid'}')">${isPaid?'取消确认':'确认收款'}</button>`:'<span style="font-size:12px;color:var(--text3)">免费</span>'}
+        </div>`;
+      }).join('')}
+    </div>`:'';
   const dateLabel=getWeekDates().find(d=>d.value===a.activity_date)?.label||a.activity_date;
   const btn=mine?`<button class="btn-submit btn-cancel-red" onclick="cancelBook('${id}');closeModal('detail-modal')">取消报名（退款）</button>`:
     full?`<button class="btn-submit" style="background:#ccc;cursor:not-allowed" disabled>人数已满</button>`:
@@ -303,21 +447,48 @@ function openDetail(id){
     <div style="margin-top:4px"><div style="font-size:13px;color:var(--text3)">已报名 ${reg}/${a.capacity} 人</div>
     <div class="capacity-bar" style="margin:8px 0 12px"><div class="capacity-fill" style="width:${pct}%;background:${bc}"></div></div>
     <div class="avatars-row">${meChip}${chips}</div></div>
-    <div class="policy-box">⏰ <strong>取消政策：</strong>活动开始前24小时可免费取消，全额退款；24小时内取消不退款。</div>${btn}`;
+    <div class="policy-box">⏰ <strong>取消政策：</strong>活动开始前 ${a.cancel_hours||24} 小时内取消不退款；之前取消全额退款。</div>
+    ${mgrPanel}
+    ${btn}`;
   document.getElementById('detail-modal').classList.add('show');
 }
 
-function startBook(id){pendingBookActivityId=id;document.getElementById('book-name').value=localStorage.getItem('userName')||'';document.getElementById('book-phone').value='';document.getElementById('name-modal').classList.add('show');}
+function startBook(id){
+  pendingBookActivityId=id;
+  document.getElementById('book-name').value=localStorage.getItem('userName')||'';
+  document.getElementById('book-phone').value='';
+  // 初始化付款方式
+  selectedPayMethod='wechat';
+  document.querySelectorAll('.pay-option').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pay-wechat').classList.add('active');
+  // 更新取消政策显示
+  const a=activities.find(x=>x.id===id);
+  if(a){
+    const h=a.cancel_hours||24;
+    document.getElementById('book-policy-box').innerHTML=h===0?'✅ 随时取消均可全额退款':`⏰ 活动开始前 <strong>${h}小时</strong> 内取消不退款`;
+    // 显示付款信息
+    const box=document.getElementById('pay-info-box');
+    if(a.price>0&&a.wechat_id){box.style.display='block';box.innerHTML=`💚 <strong>微信号：${a.wechat_id}</strong><br>报名后添加组织者微信完成付款`;}
+    else box.style.display='none';
+  }
+  document.getElementById('name-modal').classList.add('show');
+}
 
-const H={'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=representation'};
+function getH(prefer='return=representation'){
+  return {'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':prefer};
+}
 async function dbPost(table,payload){
-  const r=await fetch(SUPABASE_URL+'/rest/v1/'+table,{method:'POST',headers:H,body:JSON.stringify(payload)});
-  if(!r.ok)throw new Error(await r.text());
-  return (await r.json())[0];
+  const r=await fetch(SUPABASE_URL+'/rest/v1/'+table,{method:'POST',headers:getH('return=representation'),body:JSON.stringify(payload)});
+  if(!r.ok){const t=await r.text();throw new Error(t);}
+  const arr=await r.json();return arr[0];
+}
+async function dbPatch(table,id,payload){
+  const r=await fetch(SUPABASE_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'PATCH',headers:getH('return=representation'),body:JSON.stringify(payload)});
+  if(!r.ok){const t=await r.text();throw new Error(t);}
 }
 async function dbDel(table,id){
-  const r=await fetch(SUPABASE_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'DELETE',headers:{...H,Prefer:''}});
-  if(!r.ok)throw new Error(await r.text());
+  const r=await fetch(SUPABASE_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'DELETE',headers:getH('')});
+  if(!r.ok){const t=await r.text();throw new Error(t);}
 }
 
 async function confirmBook(){
@@ -328,11 +499,27 @@ async function confirmBook(){
   const id=pendingBookActivityId,a=activities.find(x=>x.id===id);
   if((bookingsMap[id]||[]).length>=a.capacity){showToast('已满员');btn.disabled=false;btn.textContent='确认报名';return;}
   try{
-    const pl={activity_id:id,user_name:name};if(phone)pl.user_phone=phone;
+    const pl={activity_id:id,user_name:name,payment_method:selectedPayMethod,payment_status:'unpaid'};
+    if(phone)pl.user_phone=phone;
     const data=await dbPost('bookings',pl);
     localStorage.setItem('userName',name);myBookings[id]=data.id;localStorage.setItem('myBookings',JSON.stringify(myBookings));
     if(!bookingsMap[id])bookingsMap[id]=[];bookingsMap[id].push(data);
-    closeModal('name-modal');showToast('✅ 报名成功！'+(a.price>0?'费用 NZ$'+a.price:'免费活动'));renderList();
+    closeModal('name-modal');
+    if(a.price>0&&selectedPayMethod!=='later'){
+      // 显示付款信息弹窗
+      document.getElementById('pay-modal-title').textContent=selectedPayMethod==='wechat'?'💚 微信支付':'🏦 银行转账';
+      let info='';
+      if(selectedPayMethod==='wechat'){
+        info=a.wechat_id?`微信号：<strong>${a.wechat_id}</strong><br>金额：<strong>NZ$${a.price}</strong><br>备注：你的名字+活动日期`:'请联系组织者获取微信付款信息';
+      } else {
+        info=a.bank_account?`收款人：<strong>${a.bank_name||a.org_name}</strong><br>账号：<strong>${a.bank_account}</strong><br>金额：<strong>NZ$${a.price}</strong><br>备注：${name}+${a.activity_date}`:'请联系组织者获取银行账号';
+      }
+      document.getElementById('pay-modal-content').innerHTML=info;
+      document.getElementById('pay-modal').classList.add('show');
+    } else {
+      showToast('✅ 报名成功！'+(a.price>0?'请尽快完成付款':'免费活动'));
+    }
+    renderList();
   }catch(e){showToast('❌ 报名失败：'+e.message);}
   btn.disabled=false;btn.textContent='确认报名';
 }
@@ -355,15 +542,34 @@ async function submitPublish(){
   if(!org||!title||!venue||!date||!start||!cap){showToast('❌ 请填写完整信息');return;}
   const btn=document.getElementById('pub-btn');btn.disabled=true;btn.textContent='发布中...';
   try{
-    const pl={org_name:org,title,venue,activity_date:date,start_time:start,capacity:cap,price,level};
+    const cancelHours=parseInt(document.getElementById('pub-cancel-hours').value);
+    const wechat=document.getElementById('pub-wechat').value.trim();
+    const bankAcc=document.getElementById('pub-bank-acc').value.trim();
+    const bankName=document.getElementById('pub-bank-name').value.trim();
+    const pl={org_name:org,title,venue,activity_date:date,start_time:start,capacity:cap,price,level,cancel_hours:cancelHours};
     if(end)pl.end_time=end;if(desc)pl.description=desc;
+    if(wechat)pl.wechat_id=wechat;
+    if(bankAcc)pl.bank_account=bankAcc;
+    if(bankName)pl.bank_name=bankName;
     const data=await dbPost('activities',pl);
     activities.push(data);activities.sort((a,b)=>a.activity_date.localeCompare(b.activity_date)||a.start_time.localeCompare(b.start_time));
     bookingsMap[data.id]=[];closeModal('publish-modal');showToast('✅ 球局发布成功！');
     selectDate(date,getWeekDates().find(d=>d.value===date)?.label||date);
-    ['pub-org','pub-title','pub-venue','pub-date','pub-start','pub-end','pub-cap','pub-price','pub-notes'].forEach(i=>{document.getElementById(i).value='';});
+    ['pub-org','pub-title','pub-venue','pub-date','pub-start','pub-end','pub-cap','pub-price','pub-notes','pub-wechat','pub-bank-acc','pub-bank-name'].forEach(i=>{document.getElementById(i).value='';});
+    document.getElementById('pub-cancel-hours').value=24;updateCancelLabel();
   }catch(e){showToast('❌ 发布失败：'+e.message);}
   btn.disabled=false;btn.textContent='立即发布';
+}
+
+async function togglePayStatus(bookingId, activityId, newStatus){
+  try{
+    await dbPatch('bookings',bookingId,{payment_status:newStatus});
+    // 更新本地数据
+    const books=bookingsMap[activityId];
+    if(books){const b=books.find(x=>x.id===bookingId);if(b)b.payment_status=newStatus;}
+    showToast(newStatus==='paid'?'✅ 已标记为已支付':'已标记为未支付');
+    openDetail(activityId);// 刷新详情
+  }catch(e){showToast('❌ 更新失败：'+e.message);}
 }
 
 function renderMyBookings(){
@@ -385,6 +591,34 @@ function initPubDate(){
   weekLater.setDate(today.getDate()+7);
   const fmt=d=>d.toISOString().split('T')[0];
   input.min=fmt(today);input.max=fmt(weekLater);input.value=fmt(today);
+  updateCancelLabel();
+}
+
+function updateCancelLabel(){
+  const h=parseInt(document.getElementById('pub-cancel-hours').value);
+  const label=document.getElementById('cancel-label');
+  const desc=document.getElementById('cancel-desc');
+  if(h===0){label.textContent='随时退款';desc.textContent='随时取消均可全额退款';}
+  else{label.textContent=h+'小时前';desc.textContent=`活动开始前 ${h} 小时内取消不退款`;}
+}
+
+let selectedPayMethod='wechat';
+function selectPay(method){
+  selectedPayMethod=method;
+  document.querySelectorAll('.pay-option').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pay-'+method).classList.add('active');
+  const a=activities.find(x=>x.id===pendingBookActivityId);
+  const box=document.getElementById('pay-info-box');
+  if(!a){box.style.display='none';return;}
+  if(method==='wechat'&&a.wechat_id){
+    box.style.display='block';
+    box.innerHTML=`💚 <strong>微信号：${a.wechat_id}</strong><br>报名后添加组织者微信完成付款`;
+  } else if(method==='bank'&&a.bank_account){
+    box.style.display='block';
+    box.innerHTML=`🏦 <strong>${a.bank_name||'组织者'}</strong><br>账号：${a.bank_account}<br>备注：你的名字+活动日期`;
+  } else {
+    box.style.display='none';
+  }
 }
 
 function switchTab(tab,el){
